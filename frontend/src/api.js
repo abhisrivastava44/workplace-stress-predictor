@@ -51,3 +51,15 @@ export function postPredict(answers, onSlow) {
     onSlow
   );
 }
+
+export function postWhatIf(base, changes, onSlow) {
+  return fetchWithSlowNotice(
+    `${API_BASE_URL}/whatif`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base, changes }),
+    },
+    onSlow
+  );
+}

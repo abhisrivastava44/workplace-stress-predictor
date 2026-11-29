@@ -48,7 +48,7 @@ PredictRequest.__doc__ = "All 27 survey answers, each validated against the allo
 # Response models
 # ---------------------------------------------------------------------------
 
-from pydantic import BaseModel  # noqa: E402  (after sys.path set)
+from pydantic import BaseModel, Field  # noqa: E402  (after sys.path set)
 
 
 class FactorItem(BaseModel):
@@ -61,13 +61,56 @@ class FactorItem(BaseModel):
     direction: Literal["increases", "reduces"]
 
 
+class RecommendationItem(BaseModel):
+    """One model-driven recommendation for a modifiable feature."""
+
+    feature: str
+    label: str
+    current_value: str
+    suggested_value: str
+    estimated_stress_index_drop: float
+    tip: str
+
+
 class PredictResponse(BaseModel):
     predicted_level: str
     probabilities: Dict[str, float]
     stress_index: float
     top_factors: List[FactorItem]
-    recommendations: List  # empty list in Phase 4; filled in Phase 6
+    recommendations: List[RecommendationItem]
     disclaimer: str
+
+
+class WhatIfRequest(BaseModel):
+    """Baseline 27 answers plus proposed changes to modifiable fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    base: PredictRequest
+    changes: Dict[str, str]
+
+
+class PredictSummary(BaseModel):
+    predicted_level: str
+    probabilities: Dict[str, float]
+    stress_index: float
+
+
+class ChangedFieldItem(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    field: str
+    label: str
+    from_value: str = Field(..., alias="from")
+    to: str
+
+
+class WhatIfResponse(BaseModel):
+    baseline: PredictSummary
+    scenario: PredictSummary
+    delta_stress_index: float
+    changed_fields: List[ChangedFieldItem]
+    note: str
 
 
 class FeatureMeta(BaseModel):

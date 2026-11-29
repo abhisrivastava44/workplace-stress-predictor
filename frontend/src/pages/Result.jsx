@@ -20,10 +20,15 @@ export default function Result() {
 
   const saved = readSavedResult();
   const result = location.state?.result || saved?.result || null;
+  const answers = location.state?.answers || saved?.answers || null;
 
   const handleStartOver = () => {
     sessionStorage.removeItem("stress_last_result");
     navigate("/questionnaire");
+  };
+
+  const handleTryWhatIf = () => {
+    navigate("/whatif", { state: { answers, result } });
   };
 
   if (!result) {
@@ -87,19 +92,41 @@ export default function Result() {
         {recommendations.length > 0 ? (
           <ul className="suggestion-list">
             {recommendations.map((rec, idx) => (
-              <li key={rec.feature || idx}>
-                {typeof rec === "string" ? rec : rec.text}
+              <li key={rec.feature || idx} className="suggestion-item">
+                <div>
+                  Consider changing <strong>{rec.label}</strong> from{" "}
+                  <strong>{rec.current_value}</strong> to{" "}
+                  <strong>{rec.suggested_value}</strong>: the model estimates
+                  your stress index could drop by about{" "}
+                  <strong>{rec.estimated_stress_index_drop}</strong> points.
+                </div>
+                {rec.tip && (
+                  <p className="text-small text-muted" style={{ marginBottom: 0, marginTop: "4px" }}>
+                    {rec.tip}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
         ) : (
           <p className="text-muted" style={{ marginBottom: 0 }}>
-            Personalized suggestions will appear here in the next phase.
+            No single small habit change lowered the model&apos;s stress index by
+            at least 3 points. You can still explore combinations in the What-If
+            simulator.
           </p>
         )}
       </section>
 
       <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+        {answers && (
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleTryWhatIf}
+          >
+            Try What-If
+          </button>
+        )}
         <button
           type="button"
           className="btn btn-secondary"

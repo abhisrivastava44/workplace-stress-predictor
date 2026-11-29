@@ -37,8 +37,15 @@ from backend.app.schemas import (  # noqa: E402
     MetaResponse,
     PredictRequest,
     PredictResponse,
+    WhatIfRequest,
+    WhatIfResponse,
 )
 from backend.app.services.predictor import DISCLAIMER, load_pipeline, predict  # noqa: E402
+from backend.app.services.whatif import (  # noqa: E402
+    WhatIfForbiddenError,
+    WhatIfValueError,
+    run_whatif,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -133,3 +140,19 @@ def predict_endpoint(request: PredictRequest):
         # after Pydantic already validated); surface as 422.
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return result
+
+
+@app.post("/whatif", response_model=WhatIfResponse, summary="Simulate What-If changes")
+def whatif_endpoint(request: WhatIfRequest):
+    """
+    Compares baseline answers against proposed changes to modifiable fields.
+    Returns 400 if any changed field is unknown or non-modifiable, and 422
+    if any value is invalid.
+    """
+    base = request.base.model_dump()
+    try:
+        return run_whatif(base, request.changes)
+    except WhatIfForbiddenError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except WhatIfValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

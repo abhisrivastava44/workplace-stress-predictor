@@ -114,13 +114,28 @@ POST /predict
     "probabilities": {"Low": 0.05, "Medium": 0.25, "High": 0.70},
     "stress_index": 82.5,
     "top_factors": [{"feature": "sleep_duration", "label": "Sleep duration", "value": "Less than 5 hours", "impact": 0.31, "direction": "increases"}],
-    "recommendations": [{"feature": "sleep_duration", "text": "..."}],
+    "recommendations": [
+      {
+        "feature": "sleep_duration",
+        "label": "Sleep duration",
+        "current_value": "Less than 5 hours",
+        "suggested_value": "7-8 hours",
+        "estimated_stress_index_drop": 14.2,
+        "tip": "Aiming for a consistent bedtime and 7 to 8 hours of rest can support steadier energy."
+      }
+    ],
     "disclaimer": "..."
   }
 POST /whatif
-  request: {"base": {27 fields}, "changes": {"sleep_duration": "7-8 hours", "screen_time": "1-3 hours"}}
-  response: {"baseline": {predict-style summary}, "scenario": {predict-style summary}, "delta_stress_index": -14.2, "changed_fields": [...]}
-Errors: 422 for invalid values (Pydantic Literal), 400 if a What-If change targets a non-modifiable field.
+  request: {"base": {all 27 feature fields as strings}, "changes": {"sleep_duration": "7-8 hours", "screen_time": "1-3 hours"}}
+  response: {
+    "baseline": {"predicted_level": "High", "probabilities": {"Low": 0.05, "Medium": 0.25, "High": 0.70}, "stress_index": 82.5},
+    "scenario": {"predicted_level": "Medium", "probabilities": {"Low": 0.15, "Medium": 0.55, "High": 0.30}, "stress_index": 57.5},
+    "delta_stress_index": -25.0,
+    "changed_fields": [{"field": "sleep_duration", "label": "Sleep duration", "from": "Less than 5 hours", "to": "7-8 hours"}],
+    "note": "What-If shows how the model's estimate changes; it does not guarantee real-world results."
+  }
+Errors: 422 for invalid values or invalid base (Pydantic Literal / value validation), 400 if a What-If change targets a non-modifiable field or an unknown field.
 
 ## 8. Deployment notes
 - Backend start command: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
