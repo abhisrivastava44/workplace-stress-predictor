@@ -6,8 +6,8 @@ The agent must read this file first in every session and update it at the end of
 Explainable and Personalized Workplace Stress Prediction System (office-going adults, 22-40). Team of 5, B.Tech IT final year, Techno Main Salt Lake. Supervisor: Ms. Anandita Saha.
 
 ## Current status
-- Current phase: Phase 3 complete (awaiting approval for Phase 4)
-- Last completed phase: Phase 3 - Explainability
+- Current phase: Phase 5 complete (awaiting approval for Phase 6)
+- Last completed phase: Phase 5 - Frontend core
 - File currently being worked on: none
 
 ## Completed
@@ -15,6 +15,8 @@ Explainable and Personalized Workplace Stress Prediction System (office-going ad
 - Phase 1: Created and executed `ml/notebooks/01_eda.ipynb` on `data/processed/clean.csv` and saved 8 labelled figures to `artifacts/figures/`.
 - Phase 2: Created and ran `ml/src/train.py` and `ml/notebooks/02_model_comparison.ipynb` with nested CV (outer 5x10 RepeatedStratifiedKFold, inner 3-fold GridSearchCV). Saved `artifacts/stress_pipeline.joblib`, `artifacts/label_mapping.json`, `artifacts/metrics.json`, and 2 figures (`09_model_comparison.png`, `10_best_model_confusion_matrix.png`). Verified fresh-process `joblib.load` on raw string input.
 - Phase 3: Completed `ml/src/explain.py` (cached `TreeExplainer`, one-hot aggregation, `stress_push = SHAP(High) - SHAP(Low)`), verified additivity (`max |error| = 6.66e-16`), saved `artifacts/figures/11_shap_global.png` and `12_shap_local_example.png`, compared global SHAP vs Phase 1 Spearman correlations and permutation importance (note: permutation importance was computed in-sample on the same 68 training rows, so it is only a rough sanity check), and added passing pytest suite `ml/tests/test_explain.py` (5/5 passed). Skipped `artifacts/shap_background.joblib` because tree-path `TreeExplainer(clf)` is exact for Random Forest without a background sample.
+- Phase 4: Built FastAPI backend (`backend/app/main.py`, `schemas.py`, `services/predictor.py`) with `/health`, `/meta`, and `/predict` endpoints, dynamic Pydantic `Literal` schemas from `shared/features.py`, `SECTIONS` / `FEATURE_SECTION` in `shared/features.py`, and `backend/tests/test_api.py` (14/14 passed).
+- Phase 5: Built Vite React (JS) frontend in `frontend/` (`Home`, `Questionnaire`, `Result`, Recharts `FactorChart`, `StressBadge`, `StressGauge`, `ProbabilityBars`, `StatusViews`, `src/api.js`, `src/styles.css`, `frontend/.env.example`). Verified `npm run build` (`vite build` succeeded in 7.28s).
 
 ## Phase 1 EDA findings (68-row sample; exploratory only, not proof)
 1. Class imbalance is clear: Medium (30, 44.1%) and High (27, 39.7%) make up most of the sample, while Low is only 11 (16.2%); demographics skew young (22-28: 46/68), male (50/68), and single (48/68).

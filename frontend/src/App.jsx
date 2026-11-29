@@ -1,0 +1,18 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import Questionnaire from "./pages/Questionnaire";
+import Result from "./pages/Result";
+
+export default function App() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/questionnaire" element={<Questionnaire />} />
+        <Route path="/result" element={<Result />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Layout>
+  );
+}
