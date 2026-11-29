@@ -347,3 +347,36 @@ MODIFIABLE_FEATURES: List[str] = [f["name"] for f in FEATURES if f["modifiable"]
 
 # Non-modifiable features
 NON_MODIFIABLE_FEATURES: List[str] = [f["name"] for f in FEATURES if not f["modifiable"]]
+
+# ---------------------------------------------------------------------------
+# 4.  Section grouping for the questionnaire UI
+#     Maps section name -> list of feature names in display order.
+#     Reverse map (FEATURE_SECTION) lets any module look up which section a
+#     feature belongs to by name.
+# ---------------------------------------------------------------------------
+
+SECTIONS: Dict[str, List[str]] = {
+    "About you": [
+        "age_group", "job_level", "gender", "marital_status",
+        "num_children", "num_dependents",
+    ],
+    "Work": [
+        "working_hours", "overtime_frequency", "workload_level",
+        "job_satisfaction", "career_growth_pressure", "job_security_concern",
+        "after_hours_communication", "thinks_about_work_outside",
+    ],
+    "Family and money": [
+        "childcare_responsibility", "elderly_care_responsibility",
+        "family_responsibility_pressure", "financial_pressure",
+        "relationship_pressure", "social_pressure",
+    ],
+    "Lifestyle": [
+        "sleep_duration", "sleep_quality", "exercise_frequency",
+        "screen_time", "leisure_time", "commute_time", "work_life_balance",
+    ],
+}
+
+# Reverse map: feature name -> section name
+FEATURE_SECTION: Dict[str, str] = {
+    feat: sec for sec, feats in SECTIONS.items() for feat in feats
+}
