@@ -160,6 +160,75 @@ def whatif_endpoint(request: WhatIfRequest):
 
 
 INSIGHTS_PATH = PROJECT_ROOT / "artifacts" / "insights.json"
+METRICS_PATH = PROJECT_ROOT / "artifacts" / "metrics.json"
+
+
+@app.get("/model-info", summary="Model summary for the UI")
+def model_info():
+    """
+    Returns a small public summary of the trained model for display on the
+    Home / HowItWorks pages.  Reads artifacts/metrics.json; returns 404 if
+    the file is missing.  Does NOT hardcode any numbers.
+    """
+    if not METRICS_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "metrics.json not found. Run ml/src/train.py to generate it."
+            ),
+        )
+    with open(METRICS_PATH, encoding="utf-8") as f:
+        m = json.load(f)
+
+    # Find chosen model and dummy baseline entries
+    chosen_key = m.get("chosen_model", "")
+    chosen_entry = next(
+        (mdl for mdl in m.get("models", []) if mdl["key"] == chosen_key), None
+    )
+    dummy_entry = next(
+        (mdl for mdl in m.get("models", []) if mdl["key"] == "dummy"), None
+    )
+
+    # Derive class counts from pooled_confusion_matrix in metrics.json (no hardcoding)
+    class_counts: dict[str, int] = {}
+    dataset_rows: int = m.get("dataset_rows", 0)
+    cm_source = dummy_entry or chosen_entry
+    if cm_source and cm_source.get("pooled_confusion_matrix") and dataset_rows > 0:
+        cm = cm_source["pooled_confusion_matrix"]
+        total_pooled = sum(sum(row) for row in cm)
+        n_repeats = max(1, total_pooled // dataset_rows)
+        for idx, cls_name in enumerate(TARGET["categories"]):
+            if idx < len(cm):
+                class_counts[cls_name] = sum(cm[idx]) // n_repeats
+
+    perm = m.get("permutation_test", {})
+
+    result = {
+        "dataset_rows": dataset_rows,
+        "class_counts": class_counts,
+        "chosen_model_name": m.get("chosen_model_name", chosen_key),
+        "evaluation_protocol": m.get("evaluation_protocol", ""),
+        "chosen": {
+            "cv_accuracy_mean": round(chosen_entry["cv_accuracy_mean"], 3) if chosen_entry else None,
+            "cv_accuracy_std": round(chosen_entry["cv_accuracy_std"], 3) if chosen_entry else None,
+            "cv_macro_f1_mean": round(chosen_entry["cv_macro_f1_mean"], 3) if chosen_entry else None,
+            "cv_macro_f1_std": round(chosen_entry["cv_macro_f1_std"], 3) if chosen_entry else None,
+        },
+        "baseline": {
+            "name": dummy_entry["name"] if dummy_entry else "Dummy",
+            "cv_accuracy_mean": round(dummy_entry["cv_accuracy_mean"], 3) if dummy_entry else None,
+            "cv_accuracy_std": round(dummy_entry["cv_accuracy_std"], 3) if dummy_entry else None,
+            "cv_macro_f1_mean": round(dummy_entry["cv_macro_f1_mean"], 3) if dummy_entry else None,
+            "cv_macro_f1_std": round(dummy_entry["cv_macro_f1_std"], 3) if dummy_entry else None,
+        },
+        "permutation_test": {
+            "observed_macro_f1": round(perm.get("observed_macro_f1", 0), 3),
+            "perm_mean_macro_f1": round(perm.get("perm_mean_macro_f1", 0), 3),
+            "p_value": round(perm.get("p_value", 1), 4),
+            "n_permutations": perm.get("n_permutations", 0),
+        },
+    }
+    return result
 
 
 @app.get("/insights", summary="Career-level insights")

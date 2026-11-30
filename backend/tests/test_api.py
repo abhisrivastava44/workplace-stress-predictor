@@ -196,3 +196,44 @@ def test_insights_endpoint(client):
     assert "statistical_tests" in data
     assert "top_drivers_by_level" in data
     assert "caveats" in data
+
+
+# ===========================================================================
+# /model-info
+# ===========================================================================
+
+def test_model_info_status(client):
+    resp = client.get("/model-info")
+    assert resp.status_code == 200
+
+
+def test_model_info_dataset_rows(client):
+    resp = client.get("/model-info")
+    data = resp.json()
+    assert data["dataset_rows"] == 68
+    assert sum(data["class_counts"].values()) == 68
+    assert set(data["class_counts"].keys()) == {"Low", "Medium", "High"}
+
+
+def test_model_info_chosen_model(client):
+    resp = client.get("/model-info")
+    data = resp.json()
+    assert "Random Forest" in data["chosen_model_name"]
+    assert data["chosen"]["cv_macro_f1_mean"] > 0.5
+
+
+def test_model_info_baseline(client):
+    resp = client.get("/model-info")
+    data = resp.json()
+    assert "baseline" in data
+    assert data["baseline"]["cv_accuracy_std"] is not None
+    assert data["baseline"]["cv_macro_f1_std"] is not None
+    assert data["baseline"]["cv_macro_f1_mean"] < data["chosen"]["cv_macro_f1_mean"]
+
+
+def test_model_info_permutation_test(client):
+    resp = client.get("/model-info")
+    data = resp.json()
+    perm = data["permutation_test"]
+    assert perm["p_value"] < 0.05
+    assert perm["n_permutations"] > 0

@@ -67,3 +67,7 @@ export function postWhatIf(base, changes, onSlow) {
 export function fetchInsights(onSlow) {
   return fetchWithSlowNotice(`${API_BASE_URL}/insights`, { method: "GET" }, onSlow);
 }
+
+export function fetchModelInfo(onSlow) {
+  return fetchWithSlowNotice(`${API_BASE_URL}/model-info`, { method: "GET" }, onSlow);
+}

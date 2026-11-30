@@ -34,6 +34,10 @@ export default function Questionnaire() {
   }, []);
 
   useEffect(() => {
+    document.title = "Check-In | ManoVeda";
+  }, []);
+
+  useEffect(() => {
     loadMeta();
   }, [loadMeta]);
 
@@ -145,8 +149,8 @@ export default function Questionnaire() {
 
   return (
     <div>
-      <div className="card">
-        <div className="progress-wrap">
+      <div className="progress-sticky" role="region" aria-label="Check-in progress">
+        <div className="progress-sticky-inner">
           <div className="progress-header">
             <strong>
               Step {stepIndex + 1} of {totalSteps}: {stepTitle}
@@ -164,6 +168,9 @@ export default function Questionnaire() {
             <div className="progress-fill" style={{ width: `${progressPct}%` }} />
           </div>
         </div>
+      </div>
+
+      <div className="card" style={{ marginTop: "16px" }}>
 
         {!isReviewStep && currentSection && (
           <div>

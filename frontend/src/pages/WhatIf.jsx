@@ -54,6 +54,10 @@ export default function WhatIf() {
   }, []);
 
   useEffect(() => {
+    document.title = "What-If Simulator | ManoVeda";
+  }, []);
+
+  useEffect(() => {
     if (baseAnswers) {
       loadMeta();
     }

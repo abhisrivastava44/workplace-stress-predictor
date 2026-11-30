@@ -58,6 +58,10 @@ export default function Insights() {
   }, []);
 
   useEffect(() => {
+    document.title = "Career-Level Insights | ManoVeda";
+  }, []);
+
+  useEffect(() => {
     load();
   }, [load]);
 
@@ -135,7 +139,7 @@ export default function Insights() {
               data={chartData}
               margin={{ top: 12, right: 16, left: 0, bottom: 8 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E1E8EF" />
               <XAxis dataKey="name" tick={{ fill: "#1F2937", fontSize: 12 }} />
               <YAxis unit="%" domain={[0, 100]} tick={{ fill: "#1F2937", fontSize: 12 }} />
               <Tooltip content={<StressChartTooltip />} />

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import FactorChart from "../components/FactorChart";
 import ProbabilityBars from "../components/ProbabilityBars";
@@ -17,6 +18,10 @@ function readSavedResult() {
 export default function Result() {
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = "Your Result | ManoVeda";
+  }, []);
 
   const saved = readSavedResult();
   const result = location.state?.result || saved?.result || null;
