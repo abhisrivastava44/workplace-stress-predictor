@@ -181,3 +181,18 @@ def test_predict_unknown_field(client):
     bad = {**VALID_ROW, "unknown_field": "surprise"}
     resp = client.post("/predict", json=bad)
     assert resp.status_code == 422
+
+
+# ===========================================================================
+# /insights
+# ===========================================================================
+
+def test_insights_endpoint(client):
+    resp = client.get("/insights")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["total_n"] == 68
+    assert len(data["levels"]) == 3
+    assert "statistical_tests" in data
+    assert "top_drivers_by_level" in data
+    assert "caveats" in data

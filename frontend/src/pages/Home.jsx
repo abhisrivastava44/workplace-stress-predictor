@@ -53,13 +53,22 @@ export default function Home() {
         get an estimated stress level and see what may be driving it.
       </p>
 
-      <button
-        type="button"
-        className="btn btn-primary"
-        onClick={() => navigate("/questionnaire")}
-      >
-        Start check-in
-      </button>
+      <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => navigate("/questionnaire")}
+        >
+          Start check-in
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => navigate("/insights")}
+        >
+          View career-level insights
+        </button>
+      </div>
 
       {meta.disclaimer && (
         <aside className="disclaimer-box" aria-label="Disclaimer">

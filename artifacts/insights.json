@@ -1,0 +1,209 @@
+{
+  "total_n": 68,
+  "stress_classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "levels": [
+    {
+      "job_level": "Junior Level",
+      "n": 37,
+      "stress_counts": {
+        "Low": 6,
+        "Medium": 18,
+        "High": 13
+      },
+      "stress_percentages": {
+        "Low": 16.2,
+        "Medium": 48.6,
+        "High": 35.1
+      },
+      "mean_ordinal_stress_score": 1.189
+    },
+    {
+      "job_level": "Mid-Manager Level",
+      "n": 16,
+      "stress_counts": {
+        "Low": 2,
+        "Medium": 8,
+        "High": 6
+      },
+      "stress_percentages": {
+        "Low": 12.5,
+        "Medium": 50.0,
+        "High": 37.5
+      },
+      "mean_ordinal_stress_score": 1.25
+    },
+    {
+      "job_level": "Senior Level",
+      "n": 15,
+      "stress_counts": {
+        "Low": 3,
+        "Medium": 4,
+        "High": 8
+      },
+      "stress_percentages": {
+        "Low": 20.0,
+        "Medium": 26.7,
+        "High": 53.3
+      },
+      "mean_ordinal_stress_score": 1.333
+    }
+  ],
+  "statistical_tests": {
+    "chi2_statistic": 2.5182,
+    "dof": 4,
+    "asymptotic_p_value": 0.6414,
+    "monte_carlo_permutations": 10000,
+    "monte_carlo_p_value": 0.6509,
+    "cramers_v": 0.1361,
+    "min_expected_count": 2.43,
+    "cells_with_expected_lt_5": 2,
+    "kruskal_wallis_statistic": 0.6276,
+    "kruskal_wallis_p_value": 0.7307
+  },
+  "age_group_by_level": {
+    "Junior Level": {
+      "counts": {
+        "22-28": 35,
+        "29-34": 1,
+        "35-40": 1
+      },
+      "percentages": {
+        "22-28": 94.6,
+        "29-34": 2.7,
+        "35-40": 2.7
+      }
+    },
+    "Mid-Manager Level": {
+      "counts": {
+        "22-28": 6,
+        "29-34": 8,
+        "35-40": 2
+      },
+      "percentages": {
+        "22-28": 37.5,
+        "29-34": 50.0,
+        "35-40": 12.5
+      }
+    },
+    "Senior Level": {
+      "counts": {
+        "22-28": 5,
+        "29-34": 2,
+        "35-40": 8
+      },
+      "percentages": {
+        "22-28": 33.3,
+        "29-34": 13.3,
+        "35-40": 53.3
+      }
+    }
+  },
+  "top_drivers_by_level": {
+    "Junior Level": [
+      {
+        "feature": "workload_level",
+        "label": "Workload level",
+        "mean_abs_stress_push": 0.0874,
+        "mean_stress_push": 0.0087
+      },
+      {
+        "feature": "work_life_balance",
+        "label": "Work-life balance",
+        "mean_abs_stress_push": 0.0724,
+        "mean_stress_push": 0.0226
+      },
+      {
+        "feature": "overtime_frequency",
+        "label": "Overtime frequency",
+        "mean_abs_stress_push": 0.0718,
+        "mean_stress_push": -0.0001
+      },
+      {
+        "feature": "career_growth_pressure",
+        "label": "Career growth pressure",
+        "mean_abs_stress_push": 0.0622,
+        "mean_stress_push": 0.0157
+      },
+      {
+        "feature": "thinks_about_work_outside",
+        "label": "Thinks about work outside",
+        "mean_abs_stress_push": 0.0498,
+        "mean_stress_push": 0.0025
+      }
+    ],
+    "Mid-Manager Level": [
+      {
+        "feature": "workload_level",
+        "label": "Workload level",
+        "mean_abs_stress_push": 0.0796,
+        "mean_stress_push": 0.0311
+      },
+      {
+        "feature": "overtime_frequency",
+        "label": "Overtime frequency",
+        "mean_abs_stress_push": 0.0754,
+        "mean_stress_push": 0.0298
+      },
+      {
+        "feature": "work_life_balance",
+        "label": "Work-life balance",
+        "mean_abs_stress_push": 0.067,
+        "mean_stress_push": -0.0065
+      },
+      {
+        "feature": "career_growth_pressure",
+        "label": "Career growth pressure",
+        "mean_abs_stress_push": 0.0548,
+        "mean_stress_push": 0.0174
+      },
+      {
+        "feature": "after_hours_communication",
+        "label": "After-hours communication",
+        "mean_abs_stress_push": 0.0532,
+        "mean_stress_push": 0.0247
+      }
+    ],
+    "Senior Level": [
+      {
+        "feature": "work_life_balance",
+        "label": "Work-life balance",
+        "mean_abs_stress_push": 0.0977,
+        "mean_stress_push": 0.0162
+      },
+      {
+        "feature": "workload_level",
+        "label": "Workload level",
+        "mean_abs_stress_push": 0.0973,
+        "mean_stress_push": 0.0628
+      },
+      {
+        "feature": "overtime_frequency",
+        "label": "Overtime frequency",
+        "mean_abs_stress_push": 0.0942,
+        "mean_stress_push": 0.0559
+      },
+      {
+        "feature": "career_growth_pressure",
+        "label": "Career growth pressure",
+        "mean_abs_stress_push": 0.0685,
+        "mean_stress_push": 0.0223
+      },
+      {
+        "feature": "after_hours_communication",
+        "label": "After-hours communication",
+        "mean_abs_stress_push": 0.0579,
+        "mean_stress_push": 0.0248
+      }
+    ]
+  },
+  "caveats": [
+    "Small group sizes (Junior Level n=37, Mid-Manager Level n=16, Senior Level n=15; total n=68): percentages and rankings can shift with just a few responses.",
+    "Age overlaps with job level in this sample (most Junior respondents are 22-28 while Senior respondents skew older), so job-level differences may partly reflect age.",
+    "SHAP drivers per level are computed on rows the final Random Forest model was trained on and are indicative only.",
+    "All survey answers are self-reported and cross-sectional: these patterns show association in this sample, not causation."
+  ]
+}

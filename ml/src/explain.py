@@ -265,11 +265,13 @@ def compute_global_shap(df: pd.DataFrame) -> pd.DataFrame:
         push_matrix[:, f_idx] += shap_arr[:, col_idx, high_idx] - shap_arr[:, col_idx, low_idx]
 
     mean_abs = np.mean(np.abs(push_matrix), axis=0)
+    mean_signed = np.mean(push_matrix, axis=0)
     out = pd.DataFrame(
         {
             "feature": FEATURE_NAMES,
             "label": [FEATURE_MAP[f]["display_label"] for f in FEATURE_NAMES],
             "mean_abs_stress_push": mean_abs,
+            "mean_stress_push": mean_signed,
         }
     ).sort_values("mean_abs_stress_push", ascending=False)
     return out.reset_index(drop=True)

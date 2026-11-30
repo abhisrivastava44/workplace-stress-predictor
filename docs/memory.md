@@ -6,8 +6,8 @@ The agent must read this file first in every session and update it at the end of
 Explainable and Personalized Workplace Stress Prediction System (office-going adults, 22-40). Team of 5, B.Tech IT final year, Techno Main Salt Lake. Supervisor: Ms. Anandita Saha.
 
 ## Current status
-- Current phase: Phase 6 complete (awaiting approval for Phase 7)
-- Last completed phase: Phase 6 - What-If and recommendations
+- Current phase: Phase 7 complete (awaiting approval for Phase 8)
+- Last completed phase: Phase 7 - Career-level analysis
 - File currently being worked on: none
 
 ## Completed
@@ -18,6 +18,14 @@ Explainable and Personalized Workplace Stress Prediction System (office-going ad
 - Phase 4: Built FastAPI backend (`backend/app/main.py`, `schemas.py`, `services/predictor.py`) with `/health`, `/meta`, and `/predict` endpoints, dynamic Pydantic `Literal` schemas from `shared/features.py`, `SECTIONS` / `FEATURE_SECTION` in `shared/features.py`, and `backend/tests/test_api.py` (14/14 passed).
 - Phase 5: Built Vite React (JS) frontend in `frontend/` (`Home`, `Questionnaire`, `Result`, Recharts `FactorChart`, `StressBadge`, `StressGauge`, `ProbabilityBars`, `StatusViews`, `src/api.js`, `src/styles.css`, `frontend/.env.example`). Verified `npm run build` (`vite build` succeeded in 7.28s).
 - Phase 6: Added batch prediction (`predict_batch`), `POST /whatif` (`backend/app/services/whatif.py`), model-driven `recommender.py` (evaluating +/-2 steps on modifiable features in one batch call, returning top 3 with drop >= 3 points, integrated into `/predict`), updated `docs/Architecture.md` section 7, and added `backend/tests/test_whatif.py` (20/20 backend tests pass in 8.47s). Updated frontend `Result.jsx` (recommendations + "Try What-If" button) and added `WhatIf.jsx` (`/whatif`) with debounced live simulation.
+- Phase 7: Added career-level analysis (`ml/src/analysis_by_level.py`), saved `artifacts/insights.json` (aggregates only), figures `13_stress_by_level_pct.png` and `14_top_drivers_by_level.png`. Added `GET /insights` endpoint and `test_insights_endpoint`. Added `Insights.jsx` (`/insights`) with stacked bar chart, driver panels, caveats card, linked from Home. All 31 tests pass (10 ML + 21 backend); `npm run build` succeeds in 7.21s.
+
+## Phase 7 Career-Level Analysis — Plain-English Interpretation (≤10 lines, in-sample only)
+1. In this 68-person sample, stress level **does not differ clearly by job level**: both a Monte-Carlo chi-square permutation test (MC p = 0.651, 10,000 permutations) and a Kruskal-Wallis test (H = 0.628, p = 0.731) suggest the variation could easily be due to chance alone. Cramer's V = 0.136 is weak.
+2. Senior respondents show the highest share of High stress (8/15, 53.3%) compared with Mid-Manager (6/16, 37.5%) and Junior (13/37, 35.1%), but the groups are too small to treat this difference as conclusive.
+3. Severe age confounding is present: 94.6% of Junior respondents are aged 22-28, while 53.3% of Senior respondents are aged 35-40, so apparent level differences in this sample may partly reflect age-cohort differences rather than seniority per se.
+4. Top SHAP drivers are consistent across all three levels: Workload level, Work-life balance, Overtime frequency, and Career growth pressure appear in every group's top 5; After-hours communication appears in Mid-Manager and Senior top 5 but not Junior.
+5. These patterns are suggestive only. No causal conclusions can be drawn from 68 responses with 15–37 people per group.
 
 ## Phase 1 EDA findings (68-row sample; exploratory only, not proof)
 1. Class imbalance is clear: Medium (30, 44.1%) and High (27, 39.7%) make up most of the sample, while Low is only 11 (16.2%); demographics skew young (22-28: 46/68), male (50/68), and single (48/68).

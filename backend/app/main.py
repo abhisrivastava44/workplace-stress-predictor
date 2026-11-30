@@ -16,6 +16,7 @@ POST /predict  -> prediction, probabilities, stress_index, top_factors,
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 from contextlib import asynccontextmanager
@@ -156,3 +157,20 @@ def whatif_endpoint(request: WhatIfRequest):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except WhatIfValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+INSIGHTS_PATH = PROJECT_ROOT / "artifacts" / "insights.json"
+
+
+@app.get("/insights", summary="Career-level insights")
+def insights():
+    """
+    Returns precomputed aggregate career-level insights from artifacts/insights.json.
+    """
+    if not INSIGHTS_PATH.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Insights data not found. Run ml/src/analysis_by_level.py to generate artifacts/insights.json.",
+        )
+    with open(INSIGHTS_PATH, encoding="utf-8") as f:
+        return json.load(f)
